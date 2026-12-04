@@ -1,6 +1,21 @@
 -- diagnostic
 vim.diagnostic.config({ virtual_text = true })
-
+{{ if or (eq .chezmoi.hostname "dev") (eq .chezmoi.hostname "baseband-ironic-64c512g-ubuntu-022") (eq .chezmoi.hostname "ubuntu22-sv18") }}
+-- clangd: prefer the e200a (EVM) SDK build of clangd.
+--
+-- The SDK ships the only clang/clangd pair that knows the riscv64 "evas" CPUs
+-- and its own libc++ headers for the riscv target, and it is the compiler the
+-- lutlass builds use; a stock clangd cannot parse those sources at all.
+-- The e200a_sdk path is a symlink that follows the current daily SDK drop.
+-- Set through vim.lsp.config because nvim-lspconfig's lsp/clangd.lua is later
+-- in 'runtimepath' and would otherwise override an lsp/clangd.lua of our own.
+-- Hosts (by hostname): 187vm="dev", 187host="baseband-ironic-64c512g-ubuntu-022",
+-- 18host="ubuntu22-sv18". Where the SDK is absent the fallback keeps stock clangd.
+local sdk_clangd = "/home/zte/lpu_config/e200a_sdk/base_env/hgss/bin/clangd"
+vim.lsp.config("clangd", {
+    cmd = { vim.fn.executable(sdk_clangd) == 1 and sdk_clangd or "clangd" },
+})
+{{ end }}
 -- lsp config
 -- vim.lsp.enable("jedi_language_server")
 -- vim.lsp.enable("pyright")
