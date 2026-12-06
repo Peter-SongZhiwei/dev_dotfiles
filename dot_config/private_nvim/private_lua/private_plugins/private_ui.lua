@@ -20,24 +20,14 @@ return {
             scope = { enabled = true, show_start = false, show_end = false },
         },
     },
-    -- rainbow brackets: different color per nesting level (catppuccin mocha)
+    -- rainbow brackets: different color per nesting level (catppuccin mocha).
+    -- config.rainbow also works around upstream's recursive match-tree walk,
+    -- which overflowed the Lua stack when fff closed its picker windows.
     {
         "HiPhish/rainbow-delimiters.nvim",
         event = { "BufReadPre", "BufNewFile" },
         config = function()
-            local groups = {
-                RainbowDelimiterRed = "#f38ba8",
-                RainbowDelimiterYellow = "#f9e2af",
-                RainbowDelimiterBlue = "#89b4fa",
-                RainbowDelimiterOrange = "#fab387",
-                RainbowDelimiterGreen = "#a6e3a1",
-                RainbowDelimiterViolet = "#cba6f7",
-                RainbowDelimiterCyan = "#89dceb",
-            }
-            for name, fg in pairs(groups) do
-                vim.api.nvim_set_hl(0, name, { fg = fg })
-            end
-            require("rainbow-delimiters.setup").setup({})
+            require("config.rainbow").setup()
         end,
     },
     -- under status line
@@ -45,7 +35,9 @@ return {
         "nvim-lualine/lualine.nvim",
         opts = {
             options = {
-                theme = "catppuccin",
+                -- catppuccin.nvim ships the lualine theme as "catppuccin-nvim"
+                -- (flavour-aware); plain "catppuccin" does not exist.
+                theme = "catppuccin-nvim",
                 globalstatus = true,
             },
             sections = {

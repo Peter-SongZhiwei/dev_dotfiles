@@ -2,7 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json",
   "debugLog": false,
   "permissionReviewLog": true,
-  "yoloMode": true,
   "permission": {
     "*": "allow",
     "path": {
@@ -11,10 +10,7 @@
       "id_ed25519*": "deny"
     },
     "external_directory_read": "allow",
-    "external_directory_write": {
-      "*": "ask",
-      "/tmp/*": "allow"
-    },
+    "external_directory_write": "allow",
     "mcp": "allow",
     "skill": "allow"
   }
