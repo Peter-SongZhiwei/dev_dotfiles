@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (mac)
 
-Generated: 2026-11-28T00:01:04+0800
+Generated: 2026-12-07T01:46:13+0800
 
 Scope: this standalone machine only; no ZTE machine access.
 
