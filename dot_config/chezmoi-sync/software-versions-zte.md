@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-04T09:55:20+0800
+Generated: 2026-12-07T16:43:45+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -118,7 +118,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - |
 | `nvim` | OK | NVIM v0.12.5 |
 | `opencode` | OK | opencode v2.1.4 |
-| `pi` | OK | 1.6.1 |
+| `pi` | OK | 1.8.0 |
 | `rg` | OK | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | OK | ruff 0.16.10 |
 | `starship` | OK | starship 1.24.2 |
