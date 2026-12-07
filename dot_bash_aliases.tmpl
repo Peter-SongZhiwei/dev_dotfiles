@@ -19,6 +19,10 @@ alias rl='run exec $SHELL -l' # 重新登陆 用新的SHELL进程替换当前SHE
 # ---------------
 #  tools
 # ---------------
+# Point eza at the managed theme when it isn't found automatically on macOS.
+if [[ -z ${EZA_CONFIG_DIR:-} && -r ${XDG_CONFIG_HOME:-$HOME/.config}/eza/theme.yml ]]; then
+    export EZA_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/eza"
+fi
 alias ls="eza --icons=auto"
 alias ll="eza -l --icons"
 alias l=ll

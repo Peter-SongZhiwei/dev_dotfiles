@@ -18,6 +18,10 @@ set completion-ignore-case on
 "\e\e[C": forward-word
 "\e\e[D": backward-word
 
+# Color file types and matched prefixes in the completion list.
+set colored-stats on
+set colored-completion-prefix on
+
 # 多个候选时立即列出全部候选
 set show-all-if-ambiguous on
 
