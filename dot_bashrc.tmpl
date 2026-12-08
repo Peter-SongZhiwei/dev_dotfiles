@@ -134,6 +134,9 @@ if [[ ${BLE_VERSION-} ]]; then
     # The ble.sh integration binds Ctrl-T even when FZF_CTRL_T_COMMAND is empty.
     ble-bind -m emacs -f C-t transpose-chars
 
+    # Match Readline: no audible bell for editing errors or unbound keys (e.g. repeated Esc).
+    bleopt edit_bell= decode_error_kseq_abell=
+
     # Keep the command line plain, including the inline completion preview.
     bleopt highlight_syntax= complete_auto_complete= complete_menu_complete_opts=insert-selection
     ble-face region_insert=none menu_filter_fixed=none menu_filter_input=none
