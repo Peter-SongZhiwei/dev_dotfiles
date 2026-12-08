@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-04T09:55:20+0800
+Generated: 2026-12-07T19:50:46+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -38,7 +38,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `rg` | OK | ripgrep 15.2.0 (rev e89fff89ac) |
 | `ruff` | OK | ruff 0.16.10 |
 | `starship` | OK | starship 1.26.0 |
-| `tmux` | OK | tmux 3.8 |
+| `tmux` | OK | tmux 3.7c |
 | `tuicr` | NOT_FOUND | - |
 | `ty` | OK | ty 0.0.85 |
 | `uv` | OK | uv 0.12.23 (x86_64-unknown-linux-musl) |
@@ -118,7 +118,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - |
 | `nvim` | OK | NVIM v0.12.5 |
 | `opencode` | OK | opencode v2.1.4 |
-| `pi` | OK | 1.6.1 |
+| `pi` | OK | 1.8.0 |
 | `rg` | OK | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | OK | ruff 0.16.10 |
 | `starship` | OK | starship 1.24.2 |

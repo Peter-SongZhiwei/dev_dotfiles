@@ -1,0 +1,97 @@
+# ---------------
+#  global options
+# ---------------
+TCPKeepAlive=yes
+ServerAliveInterval=15
+ServerAliveCountMax=6
+Compression=yes
+{{ if eq .chezmoi.hostname "dev" }}
+# ---------------
+#  187vm only
+# ---------------
+# The internal Gerrit server still presents RSA host keys.
+Host *gerrit*.zte.com.cn*
+    HostKeyAlgorithms ssh-rsa,ssh-dss
+    PubkeyAcceptedKeyTypes ssh-rsa,ssh-dss
+
+# Containers of colleagues on the shared hosts.
+Host arch
+    HostName 10.57.80.187
+    Port 2150
+    User zte
+# lv yao jia
+Host yj
+    HostName 10.230.71.113
+    User zte
+    Port 2233
+# zhang jiaxin
+Host jx
+    HostName 10.57.80.187
+    Port 2114
+    User zte
+# song zhiwei
+Host zw
+    HostName 10.57.80.18
+    Port 2101
+    User zte
+# liu ziyue
+Host zy
+    HostName 10.57.80.187
+    User zte
+    Port 2115
+Host hc
+    HostName 10.57.80.187
+    User zte
+    Port 2204
+{{ end }}
+# ---------------
+#  hosts
+# ---------------
+Host 187host
+    HostName 10.57.80.187
+    User zte10355455
+    Port 22
+
+Host 187vm
+    HostName 10.57.80.187
+    User zte
+    Port 2101
+
+Host 18vm
+    HostName 10.57.80.18
+    User zte
+    Port 2101
+
+Host 18host
+    HostName 10.57.80.18
+    User zte10355455
+    Port 22
+
+Host 113host
+    HostName 10.230.71.113
+    User zte10355455
+    Port 22
+
+Host 113vm
+    HostName 10.230.71.113
+    User zte
+    Port 2111
+
+Host 21host
+    HostName 10.220.76.21
+    User zte10355455
+    Port 22
+
+Host 76host
+    HostName 10.57.80.76
+    User zte10355455
+
+Host 52shika
+    HostName 10.231.245.52
+    User zte10305342
+    Port 22
+
+Host 137shika
+    HostName 10.236.100.137
+    User root
+    Port 22

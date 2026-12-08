@@ -26,6 +26,16 @@ return {
             function() require('fff').live_grep({ grep = { modes = { 'fuzzy', 'plain' } } }) end,
             desc = 'Live fffuzy grep',
         },
+        {
+            'fd',
+            function() require('fff').live_grep({ grep = { modes = { 'definition_only', 'plain' } } }) end,
+            desc = 'Live definition grep',
+        },
+        {
+            'fr',
+            function() require('fff').live_grep({ grep = { modes = { 'regex', 'plain' } } }) end,
+            desc = 'Live regex grep',
+        },
         { 'fw', -- 查找cursor所在的位置
             function() require('fff').live_grep_under_cursor() end,
             mode = { 'n', 'x' },
