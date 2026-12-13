@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-07T19:50:46+0800
+Generated: 2026-12-10T13:07:39+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -22,7 +22,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `bat` | OK | bat 0.26.1 (979ba22) |
 | `btm` | OK | bottom 0.14.9 |
 | `btop` | OK | btop version: 1.4.7+f7b2e8a |
-| `code` | OK | 1.145.2 |
+| `code` | OK | 1.149.1 |
 | `delta` | NOT_FOUND | - |
 | `eza` | OK | v0.23.5 [+git] |
 | `fd` | OK | fd 10.5.0 |
@@ -75,7 +75,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `navi` | OK | navi 2.24.0 |
 | `neovide` | NOT_FOUND | - |
 | `nvim` | OK | NVIM v0.12.6 |
-| `opencode` | OK | opencode v2.2.7 |
+| `opencode` | OK | opencode v2.5.1 |
 | `pi` | OK | 1.8.0 |
 | `rg` | OK | ripgrep 15.2.0 (rev e89fff89ac) |
 | `ruff` | OK | ruff 0.17.1 |
