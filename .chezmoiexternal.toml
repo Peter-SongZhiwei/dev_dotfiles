@@ -1,0 +1,7 @@
+# Install the tested ble.sh build without checking vendor files into Git.
+[".local/share/blesh"]
+type = "archive"
+url = "https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly-20261031%2B1529427.tar.xz"
+checksum.sha256 = "d80197ac0733872d1795134df8cd252d07f49813996312da0e40827e9abc451c"
+stripComponents = 1
+exclude = ["*/cache.d", "*/run"]

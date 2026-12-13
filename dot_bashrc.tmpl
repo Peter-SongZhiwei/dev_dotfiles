@@ -86,9 +86,14 @@ case $- in
 esac
 
 # Use ble.sh for a live completion menu; keep ~/.inputrc as the fallback.
-if [[ ! ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 && ${TERM:-dumb} != dumb &&
-      -r ${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh ]]; then
-    source -- "${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh" --attach=none
+if [[ ! ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 && ${TERM:-dumb} != dumb ]]; then
+    blesh_path="${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh"
+    # Chezmoi installs the pinned build here even if XDG_DATA_HOME is customized.
+    [[ -r $blesh_path ]] || blesh_path="$HOME/.local/share/blesh/ble.sh"
+    if [[ -r $blesh_path ]]; then
+        source -- "$blesh_path" --attach=none
+    fi
+    unset blesh_path
 fi
 
 # ========================================
@@ -129,10 +134,12 @@ fi
 # bash 默认的 transpose-chars 保持可用。
 FZF_CTRL_T_COMMAND=
 if [[ ${BLE_VERSION-} ]]; then
-    ble-import integration/fzf-completion
-    ble-import integration/fzf-key-bindings
-    # The ble.sh integration binds Ctrl-T even when FZF_CTRL_T_COMMAND is empty.
-    ble-bind -m emacs -f C-t transpose-chars
+    if command -v fzf >/dev/null 2>&1; then
+        ble-import integration/fzf-completion
+        ble-import integration/fzf-key-bindings
+        # The ble.sh integration binds Ctrl-T even when FZF_CTRL_T_COMMAND is empty.
+        ble-bind -m emacs -f C-t transpose-chars
+    fi
 
     # Match Readline: no audible bell for editing errors or unbound keys (e.g. repeated Esc).
     bleopt edit_bell= decode_error_kseq_abell=
@@ -174,7 +181,7 @@ pi=38;2;186;194;222:so=38;2;186;194;222:bd=38;2;235;160;172:cd=38;2;235;160;172:
     ble-bind -m menu_complete -f C-q menu-complete-dismiss
     ble-bind -m menu_complete -f 'C-x C-g' menu-complete-dismiss
     ble-bind -m menu_complete -f C-g 'menu-complete-dismiss redispatch'
-else
+elif command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)" # 已同时包含 key-bindings.bash 和 completion.bash
 fi
 # Clear with Alt-L; Ctrl-L stays with tmux/nvim pane navigation.

@@ -17,7 +17,11 @@ The first line previews the current choice in the terminal's normal text color. 
 | Enter | Accept the highlighted candidate without running the command. |
 | Ctrl+Q | Close the menu and restore the original input. |
 | Ctrl+X, then Ctrl+G | Alternate way to cancel and restore the input. |
-| Ctrl+G alone | Dismiss completion and open fzf file-content search. |
+| Ctrl+G alone | Dismiss completion and open file-content search if fzf is installed. |
+
+## Enable it on another machine
+
+After pulling the updated dotfiles repository, run `chezmoi apply` and open a new interactive Bash tab. Chezmoi installs a pinned, SHA-256-verified `ble.sh` release into `~/.local/share/blesh/` using `.chezmoiexternal.toml`. The first apply needs access to GitHub Releases. There is no separate install command; the palette and menu shortcuts are already in the managed Bash configuration.
 
 ## Who does what?
 
