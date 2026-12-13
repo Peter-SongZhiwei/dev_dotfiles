@@ -15,9 +15,8 @@
     // Native Starship-style footer, configured through /starship.
     "npm:@narumitw/pi-starship",
     // Language learning with writing feedback and bilingual translations.
-    // Linux/ZTE machines use the local fork with click-to-collapse widgets and no upstream updates;
-    // macOS keeps the published package.
-    {{ if eq .chezmoi.os "darwin" }}"npm:pi-language-tutor",{{ else }}"{{ .chezmoi.homeDir }}/.pi/agent/local/pi-language-tutor",{{ end }}
+    // Use the chezmoi fork with click-to-collapse widgets on both macOS and Linux.
+    "{{ .chezmoi.homeDir }}/.pi/agent/local/pi-language-tutor",
     // Provider usage, limits, balances, and Codex Fast mode.
     "npm:@narumitw/pi-usage",
     // Tokens-per-second meter, shown by pi-starship's extension status.
