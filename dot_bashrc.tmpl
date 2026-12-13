@@ -184,8 +184,13 @@ pi=38;2;186;194;222:so=38;2;186;194;222:bd=38;2;235;160;172:cd=38;2;235;160;172:
 elif command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)" # 已同时包含 key-bindings.bash 和 completion.bash
 fi
-# Clear with Alt-L; Ctrl-L stays with tmux/nvim pane navigation.
+# Only Alt-L clears Bash; leave Ctrl-L to tmux/nvim pane navigation.
 bind '"\el": clear-screen'
+if [[ ${BLE_VERSION-} ]]; then
+    ble-bind -m emacs -f C-l nop
+else
+    bind '"\C-l": ""'
+fi
 export FZF_DEFAULT_OPTS='--height 40% --layout=default --info=inline'
 if [[ ! ${FZF_DEFAULT_OPTS_FILE+x} && -r ${XDG_CONFIG_HOME:-$HOME/.config}/fzfrc ]]; then
     export FZF_DEFAULT_OPTS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fzfrc"
