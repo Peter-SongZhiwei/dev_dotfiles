@@ -1700,6 +1700,51 @@ AI 与人都难以察觉。
 
 ---
 
+## 错误 27: 把已移除的操作 / 过期的操作清单当现役用（★2026-12-14★）
+
+### 错误模式
+
+**问题描述**：照 SKILL.md 速查表直接 `execute("generate_changelog", {...})`，返回
+`{"success":false,"error":"操作 'generate_changelog' 不存在"}`。原因是服务端已升到
+**v5.17.0**（151 个操作 / 16 分类），而 SKILL.md 与 `references/changelog.md` 停留在 v4.0.1
+时代的 53 操作清单，`generate_changelog` 已被移除。同类陷阱还有：按老版本猜参数名、以为
+「53 个操作」是全集而不知道 `read_pages` / `get_page_overview` / `update_block_by_locator` /
+`*_and_verify` 等复合操作存在，从而用 5～10 次单点调用拼一个已有的一步操作。
+
+### 正确方式
+
+**先确认版本与操作集，再照表执行**：
+
+```
+1. execute("check_updates", {})            → 本地版本 vs 制品库最新版（怀疑落后时先跑）
+2. discover()                              → 拿到当前真实操作全集（分类 + 名称）
+3. discover("操作名")                       → 拿真实参数 schema（不要照旧文档猜参数名）
+4. 操作不存在 → 换等价实现，并更新 SKILL.md / references
+```
+
+操作被移除时的等价实现：变更日志 → 本地 `git log` 自行生成 HTML → `create_block_by_url` 写入；
+批量读 → `read_pages` / `read_page_tree`；不知道 block_id → `update_block_by_locator`。
+
+### 根因分析
+
+**为什么会犯这个错误**：SKILL.md 是静态文档、服务端是滚动升级的，两者没有联动校验；
+文档里的「53 个操作」「v4.0.1 实测」看起来像确定事实，AI 不会主动怀疑。
+
+### 快速检查方法
+
+```
+准备调一个 SKILL.md 里列出的操作？
+  → 本会话还没跑过 discover() → ❌ 先跑 discover() 确认操作仍在，再用 discover(name) 拿参数
+  → 报「操作不存在」 → ❌ 查 discover() 结果找替代操作，并回写文档
+  → 文档版本号 ≠ discover 到的实际操作数 → ❌ 文档过期，先校准再干活
+```
+
+### 相关参考
+
+- `SKILL.md` §版本与协议（实测）、§全量操作清单；`references/changelog.md`
+
+---
+
 ## 新错误记录模板
 
 > 遇到新错误时，复制以下模板追加到本文档：

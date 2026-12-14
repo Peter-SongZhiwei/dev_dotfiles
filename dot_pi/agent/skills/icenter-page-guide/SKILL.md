@@ -1,6 +1,6 @@
 ---
 name: icenter-page-guide
-description: icenter页面创建与更新综合指南。适配icenter MCP v4.x（当前 v4.0.1 实测）双工具架构（discover + execute），覆盖53个操作。SKILL.md为主入口索引，具体宏组件规范按需加载references/目录下文件。
+description: icenter页面创建与更新综合指南。适配icenter MCP v5.x（当前 v5.17.0 实测，2026-12）双工具架构（discover + execute），覆盖151个操作/16个分类。SKILL.md为主入口索引，具体宏组件规范按需加载references/目录下文件。
 ---
 
 # icenter-mcp_page-guide
@@ -11,13 +11,40 @@ description: icenter页面创建与更新综合指南。适配icenter MCP v4.x�
 
 ## MCP 双工具使用指南
 
-所有操作统一使用 `execute("操作名", {参数})` 调用：
+所有操作统一使用 `execute({operation, params})` 调用（⚠️ 单对象参数）：
 
 ```
-1. discover()              → 查看53个可用操作分类和名称
-2. discover("操作名")       → 查看该操作的完整参数 schema
-3. execute("操作名", {参数}) → 执行操作
+1. discover()                          → 查看151个可用操作分类和名称（16 类）
+2. discover({operation: "操作名"})       → 查看该操作的完整参数 schema
+3. execute({operation: "操作名", params: {…}}) → 执行操作
 ```
+
+### 在 pi 里怎么调（codemode）
+
+pi 把这个 MCP 挂成 codemode server，**不是**直接暴露 `discover`/`execute` 工具，要在 codemode 脚本里调：
+
+```js
+const api = await tools.mcp__icenter_mcp;
+
+// 1) 全量分类（151 个操作）
+const all = await api.discover({});
+
+// 2) 单操作 schema
+const one = await api.discover({operation: "read_pages"});
+
+// 3) 执行：⚠️ execute 只有一个对象参数 {operation, params}，不是 execute(name, params)
+const out = await api.execute({
+  operation: "get_page_detail_by_url",
+  params: {page_url: "https://i.zte.com.cn/..."},
+});
+
+// 四种工具都返回 MCP 结果包：{content:[{type:'text',text}], structuredContent, isError}
+const data = out.structuredContent ?? JSON.parse(out.content[0].text);
+```
+
+⚠️ 常见报错：`execute("check_updates")` → `Validation failed: root: expected object, got string`。必须传对象形式。
+
+排查链路：`pi mcp list`（连接状态、工具数）→ `execute({operation:"diagnose_auth", params:{}})`（UDS/EMP_NO/Token）→ `execute({operation:"check_updates", params:{}})`（是否有新版本）。
 
 ## 操作速查表
 
@@ -41,18 +68,57 @@ description: icenter页面创建与更新综合指南。适配icenter MCP v4.x�
 | 上传图片 / 在页面嵌入图片 | `upload_image`（本地文件或远程 URL）→ `create_block_by_url` 写入 `img_html`，见 `references/image.md` |
 | 修改页面标题（不改内容，URL/页面ID 不变） | `update_page_title_by_url` |
 | 移动页面（目录树节点移动、同级排序） | `move_page_by_url`（`pre_node_id` 语义与坑见 `references/page_tree_organize.md`） |
-| 页面历史版本 | `get_page_histories_by_url` |
-| 删除页面 | `delete_page_by_url` |
-| 添加标签 | `add_tag_to_page_by_url` |
+| 页面历史版本 | `get_page_histories_by_url`；看某版正文 `get_page_version_content`；内容级 diff `compare_page_versions_content`（比 `compare_page_versions` 的相似度更可读）；回滚 `restore_page_history_by_url`；给版本打快照标签 `tag_page_history` / 取回 `get_page_history_by_tag`（version 用 `end_rev`，**不要**用 `start_rev`） |
+| 删除页面 | `delete_page_by_url`；批量 `delete_pages_by_url`（单页失败不阻断） |
+| 添加标签 | `add_tag_to_page_by_url` / 查 `get_page_tags_by_url` / 删 `delete_page_tag_by_url` |
 | 分享页面 | `share_page_by_url` |
-| 导出Markdown | `export_page_to_markdown` |
-| 模板列表/详情 | `get_templates` / `get_template_details_by_url` |
+| 导出Markdown | `export_page_to_markdown`；整棵子树 `export_page_tree_by_url`（支持 since + manifest 去重）；散页批量 `export_pages_batch`；双向镜像同步 `sync_page_tree`；导出 Word `export_page_to_word` |
+| 模板列表/详情 | `get_templates` / `get_template_details_by_url`；按模板建页 `create_page_from_template` |
 | 生成静态图表(SVG)（首选） | `create_chart_block` → 🌟 一步完成图表生成+内容块创建，AI 只需提供数据和页面 URL |
 | 生成静态图表(SVG)（后补） | `generate_chart` → 仅用于需要 AI 二次加工 HTML 的场景，返回 HtmlCodeDisplayMacro 宏格式 HTML |
 | 生成 PlantUML 图表（首选） | `create_plantuml_block` → 🌟 一步完成 PlantUML 图表生成+内容块创建。**必填三个参数：`page_url` + `content`（原始 PlantUML）+ `title`（图表标题）**（缺 title 会被参数校验直接拒绝）。支持所有 PlantUML 图表类型 |
 | 生成 PlantUML 图表（后补） | `generate_plantuml` → 仅用于需要 AI 二次加工 HTML 的场景，返回 PlantUmlMacro 宏格式 HTML |
 | 校验 PlantUML 语法 | `validate_plantuml` → 创建含 PlantUML 页面前预检，返回错误位置和修复建议 |
-| 生成代码变更日志 | `generate_changelog` → 支持 timeline(时间线) / compare(对比) 两种模式，返回 HTML |
+| 页面结构体检（读页面+章节树+可更新块 三合一） | `get_page_overview` → 一次返回正文纯文本、章节树、可更新块清单，比连续调 detail/chapter_tree/updatable_blocks 省 2 次往返 |
+| 长页面分层读 | `get_page_outline`（章节树+每章预览，或指定章节取全文）/ `browse_chapters_by_url`（带 depth 的章节树 + 正文） |
+| 一次读多页 | `read_pages`（多页正文/摘要）/ `read_page_tree`（整棵子树） |
+| 按标题改块（没 block_id 时） | `update_block_by_locator` / `delete_block_by_locator` → 按块名或块内标题直接定位改写，避免「未指定内容块」 |
+| 批量块操作 | `create_blocks_batch` / `update_blocks_batch` / `delete_blocks_batch`（同页多块，按数组顺序） |
+| 写操作自证闭环 | `*_and_verify` 家族：`update_page_by_url_and_verify`、`update_block_by_url_and_verify`、`update_page_from_markdown_by_url_and_verify` → 写完自动回读比对，返回 `verified`/`content_matches` |
+| 交付前渲染自检 | `check_page_render` → 块数/降级块/宏数/问题数，比截图人工看更可靠 |
+
+## 版本与协议（实测）
+
+| 项 | 值 |
+|----|----|
+| 服务端版本 | `icenter-mcp` **5.17.0**（2026-12 实测，原文档写的 v4.0.1 已过期） |
+| 操作总数 | **151** 个，16 分类（page 63 / block 20 / space 18 / attachment 6 / export 6 / tag 6 / comment 5 / workspace 5 / image 4 / feedback 3 / plantuml 3 / search 3 / template 3 / chart 2 / share 2 / system 2） |
+| MCP 协议 | 握手实测协商为 **2025-11-25**（客户端请求 `2025-11-25` 原样返回；请求 `2026-07-28` 会被降级为 `2025-11-25`，**不支持**无状态新协议）→ pi 的 `mcp.json` **不要**加 `"protocol": "2026-07-28"`，保持默认 auto |
+| 已移除的操作 | `generate_changelog`（v5.x 已不存在，调用返回「操作不存在」）。需要变更日志时改用本地 `git log` 自行生成 HTML 再 `create_block_by_url` 写入 |
+| 版本自检 | `execute({operation:"check_updates", params:{}})` 对比本地版本与公司制品库最新版（2026-12-14 实测 5.17.0 即最新） |
+
+## 全量操作清单（v5.17.0，151 个）
+
+★ = 本 SKILL.md 或 references/ 已有详细规范的常用操作。其余操作需要参数时用 `discover({operation:"操作名"})` 查 schema，不要猜参数名。
+
+| 分类 | 操作 |
+|------|------|
+| page (63) | ★get_page_detail_by_url ★create_page_by_url_with_content ★update_page_by_url_with_content ★create_page_from_markdown ★update_page_title_by_url ★move_page_by_url ★get_all_child_pages_by_url ★query_page_chapter_tree_by_url ★export_page_to_markdown / get_page_overview、get_page_outline、browse_chapters_by_url、query_chapter_content_by_title_by_url、read_pages、read_page_tree、get_subtree_size、get_page_path、get_page_summary_by_url、create_pages_from_markdown、update_page_from_markdown(_by_url)、update_pages_from_markdown、check_page_render、check_pages_render、check_page_title_duplicate、create_page_from_template、get_page_statistics、get_page_editing_users、check_page_attachments、update_page[_by_url]_and_verify、update_page_from_markdown_by_url_and_verify / 历史：get_page_histories_by_url、get_page_version_content、compare_page_versions(_content)、restore_page_history_by_url、tag_page_history、get_page_history_by_tag / 其他：get_child_pages_by_url、get_page_overview、copy_page_by_url、delete_page_by_url、delete_pages_by_url、move_pages、get_pages_updated_since、get_page_change_digest、get_page_link_graph、get_page_detail 等 |
+| block (20) | ★create_block_by_url ★update_block_by_url ★delete_block_by_url ★query_updatable_blocks_by_url ★query_block_content_by_url / create_blocks_batch、update_blocks_batch、delete_blocks_batch、update_block_by_locator、delete_block_by_locator、create_block_and_locate_by_url、read_blocks、update_block_by_url_and_verify |
+| space (18) | list_my_spaces、get_recent_spaces、get_space_info、get_space_recent_changes、get_space_document_count、get_space_members、get_space_teams、get_space_admins、manage_space_members、set_space_admin、get_space_permissions、check_space_permissions、set/delete_space_permission、get/set/delete_page_permission、audit_space_pages |
+| attachment (6) | ★upload_attachment_by_url、upload_attachments_batch、check_page_attachments、download_attachment(_by_url) |
+| export (6) | ★export_page_to_markdown、export_page_tree_by_url、export_pages_batch、sync_page_tree、export_page_to_word |
+| tag (6) | ★add_tag_to_page_by_url、get_page_tags_by_url、delete_page_tag_by_url（含非 _by_url 版） |
+| comment (5) | get_comments_by_url、create_comment_by_url、delete_comment |
+| workspace (5) | get_my_favorites、add_favorite_by_url、delete_favorite、get_my_documents |
+| image (4) | ★upload_image、upload_images_batch、download_image(_by_url) |
+| feedback (3) | report_fault、submit_feature_request、query_feedback（工具故障/需求上报到维护方） |
+| plantuml (3) | ★create_plantuml_block ★generate_plantuml ★validate_plantuml |
+| search (3) | ★search_pages、search_and_read、search_and_export |
+| template (3) | get_templates、get_template_details_by_url、create_page_from_template |
+| chart (2) | ★create_chart_block ★generate_chart |
+| share (2) | ★share_page_by_url |
+| system (2) | diagnose_auth、check_updates |
 
 ## 核心约束
 
@@ -142,8 +208,9 @@ description: icenter页面创建与更新综合指南。适配icenter MCP v4.x�
 | 使用日期组件 | `references/date_component.md` |
 | 使用 @提醒 功能 | `references/at_user.md` |
 | 使用 HTML 编辑器宏 | `references/html_editor_macro.md` |
-| 生成代码变更日志 | `references/changelog.md` |
 | 生成技术文档 | `references/tech_doc.md` |
+| 流程图/箭线图规范 | `references/flowchart.md` |
+| 生成代码变更日志 | `references/changelog.md`（⚠️ 其中 `generate_changelog` 操作在 v5.x 已移除，仅作 HTML 结构参考） |
 | 校验 PlantUML 语法 | 使用 `validate_plantuml` 操作进行自检 |
 
 ## 参考文件索引
@@ -163,7 +230,8 @@ description: icenter页面创建与更新综合指南。适配icenter MCP v4.x�
 | `collapse.md` | 折叠宏：`<details>` 展开/折叠内容 |
 | `block_update.md` | 块更新完整指南：create/update content格式区别、content block内PlantUML更新、块定位策略（AND 语义）、**§8 实测补遗（可更新对象、`query_updatable_blocks` 取可更新块 id、静默嵌套与自动剥离、宏/折叠宏更新姿势、创建回传 block_id、错误速查）**、块插入实操要点（章节树定位、块内标题归属规则、连续插入顺序控制、单引号属性规避 JSON 转义、`<code>` 拆分行为与自动转换） |
 | `page_tree_organize.md` | 页面目录树整理工作流：全量盘点（2.0 descendant）、建纯目录节点（content 传 `<p></p>`）、改名（URL 不变）、归位、**同级排序的链式插入算法**、坑清单、收尾检查清单 |
-| `changelog.md` | 变更日志：通过 `generate_changelog` 操作读取 Git 日志生成，支持 timeline(时间线)/compare(对比) 两种模式 |
+| `changelog.md` | 变更日志：HTML 结构与两种版式（timeline/compare）。⚠️ `generate_changelog` 操作在 v5.x 已移除，需本地 `git log` + `create_block_by_url` 自行生成 |
+| `flowchart.md` | 流程图/箭线图：PlantUML 流式图规范与大量示例 |
 | `html_include_macro.md` | HTML 嵌入宏：HtmlIncludeMacro 格式和限制 |
 | `html_editor_macro.md` | 自定义 HTML：HtmlCodeDisplayMacro 自由内容编辑 |
 | `select_macro.md` | 下拉框宏：SelectMacro 格式和使用 |
@@ -175,7 +243,7 @@ description: icenter页面创建与更新综合指南。适配icenter MCP v4.x�
 
 ## 错题本
 
-`lessons_learned.md` 是历史错误教训记录，包含 **26 条**已知的错误模式（编号 0–25，其中 3 号含两段）。新发现的错误模式应追加到该文件，同时写入对应 `references/` 专题文件。
+`lessons_learned.md` 是历史错误教训记录，包含 **27 条**已知的错误模式（编号 0–26，其中 3 号含两段）。新发现的错误模式应追加到该文件，同时写入对应 `references/` 专题文件。
 
 **错题本 ≠ 被动参考，而是主动学习工具：**
 - 每次任务开始前自动阅读

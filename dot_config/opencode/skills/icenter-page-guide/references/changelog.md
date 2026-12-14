@@ -1,8 +1,15 @@
 # 变更日志 (Changelog) 生成指南
 
+> ⚠️ **版本声明（2026-12-14 实测）**：`generate_changelog` 操作在 icenter-mcp **v5.x 已移除**（调用返回「操作 'generate_changelog' 不存在」）。
+> 本文档仅保留 HTML 输出结构与两种版式的参考价值。需要变更日志时：
+> 1. 本地跑 `git log --pretty=format:'%h|%ad|%an|%s' --date=short` 拿到提交；
+> 2. 按本文的 timeline / compare HTML 结构自行拼 HTML；
+> 3. 用 `create_block_by_url` 写入页面（代码/配置部分记得包 `<details>`）。
+> 调用任何操作前请先 `discover()` 确认它仍存在。
+
 ## 功能概述
 
-通过 `generate_changelog` 操作读取 Git 日志，生成代码变更信息的 HTML 片段。支持两种模式：
+（历史说明，操作已移除）通过 `generate_changelog` 操作读取 Git 日志，生成代码变更信息的 HTML 片段。支持两种模式：
 
 - **时间线模式 (timeline)**：按时间范围展示提交记录
 - **对比模式 (compare)**：对比两个 Git 引用（tag/branch/commit）之间的差异
