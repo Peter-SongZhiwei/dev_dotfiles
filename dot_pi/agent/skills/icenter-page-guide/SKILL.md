@@ -44,6 +44,23 @@ const data = out.structuredContent ?? JSON.parse(out.content[0].text);
 
 ⚠️ 常见报错：`execute("check_updates")` → `Validation failed: root: expected object, got string`。必须传对象形式。
 
+### MCP 工具未加载时的兜底调用
+
+当前会话启动早于 `mcp.json` 时，`tools.mcp__icenter_mcp` 不存在，可以在 shell 里直连 MCP server：
+
+```bash
+pi mcp list    # 先确认 connected, 2 tools (discover, execute)
+
+export UV_INDEX_URL=https://artsz.zte.com.cn/artifactory/api/pypi/public-pypi-virtual/simple
+export UV_EXTRA_INDEX_URL=https://artsz.zte.com.cn/artifactory/api/pypi/buildself-release-pypi/simple
+timeout 300 uvx icenter-mcp@latest < <(printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"cli","version":"1"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"discover","arguments":{}}}')
+```
+
+要点：stdio 传输是逐行 JSON-RPC，必须**先** `initialize` + `notifications/initialized` 才响应 `tools/call`，所以三条消息一次喂完；`tools/call` 的 `arguments` 就是 `execute` 的 `{operation, params}`。uvx 首次解析依赖要几十秒，`timeout` 给足；若用 Python 客户端，Python 3.6 只有 `universal_newlines=True`（没有 `text=`）。
+
 排查链路：`pi mcp list`（连接状态、工具数）→ `execute({operation:"diagnose_auth", params:{}})`（UDS/EMP_NO/Token）→ `execute({operation:"check_updates", params:{}})`（是否有新版本）。
 
 ## 操作速查表
