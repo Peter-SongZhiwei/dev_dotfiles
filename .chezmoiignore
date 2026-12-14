@@ -73,6 +73,8 @@ README.md
 .pi/agent/skills/icenter-page-guide
 .pi/agent/skills/query-icenter-knowledge-before-action
 .pi/agent/skills/save-knowledge-in-icenter
+# The icenter MCP server config points at the internal Artifactory index.
+.pi/agent/mcp.json
 .config/pip/pip.conf
 .config/uv/uv.toml
 .config/ty/ty.toml

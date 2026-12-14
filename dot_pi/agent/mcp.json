@@ -1,0 +1,15 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "icenter-mcp": {
+      "command": "uvx",
+      "args": ["icenter-mcp@latest"],
+      "env": {
+        "UV_INDEX_URL": "https://artsz.zte.com.cn/artifactory/api/pypi/public-pypi-virtual/simple",
+        "UV_EXTRA_INDEX_URL": "https://artsz.zte.com.cn/artifactory/api/pypi/buildself-release-pypi/simple"
+      },
+      "timeout": 600,
+      "description": "iCenter 云文档平台：页面创建/更新、块操作、图表与 PlantUML 生成、附件与图片上传（discover + execute 双工具）"
+    }
+  }
+}
