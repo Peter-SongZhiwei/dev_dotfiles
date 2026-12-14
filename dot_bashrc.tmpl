@@ -98,6 +98,10 @@ fi
 if [ -f /etc/bashrc ]; then
 	. /etc/bashrc
 fi
+# Drop the OSC 0 user@host:path title hook set by /etc/bashrc so terminal tabs keep their title.
+if [[ "${PROMPT_COMMAND:-}" == *'\033]0;%s@%s:%s\007'* ]]; then
+	PROMPT_COMMAND=""
+fi
 
 export EDITOR="nvim"
 export HISTSIZE=100000
