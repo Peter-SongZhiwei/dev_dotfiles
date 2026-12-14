@@ -86,7 +86,14 @@ case $- in
 esac
 
 # Use ble.sh for a live completion menu; keep ~/.inputrc as the fallback.
-if [[ ! ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 && ${TERM:-dumb} != dumb ]]; then
+{{- if ne .chezmoi.os "darwin" }}
+# On ZTE Linux machines (USER_TAG set), default to Readline + fzf-tab-completion
+# unless ENABLE_BLESH=1 is set in ~/.bashrc.local.
+if [[ ( -z ${USER_TAG-} || ${ENABLE_BLESH:-0} == 1 ) && ${DISABLE_BLESH:-0} != 1 ]] &&
+   [[ ! ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 && ${TERM:-dumb} != dumb ]]; then
+{{- else }}
+if [[ ${DISABLE_BLESH:-0} != 1 && ! ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 && ${TERM:-dumb} != dumb ]]; then
+{{- end }}
     blesh_path="${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh"
     # Chezmoi installs the pinned build here even if XDG_DATA_HOME is customized.
     [[ -r $blesh_path ]] || blesh_path="$HOME/.local/share/blesh/ble.sh"
@@ -138,9 +145,15 @@ fi
 # bash 默认的 transpose-chars 保持可用。
 FZF_CTRL_T_COMMAND=
 if [[ ${BLE_VERSION-} ]]; then
-    source "$HOME/.config/blesh/config.bash"
+    [[ -r "$HOME/.config/blesh/config.bash" ]] && source "$HOME/.config/blesh/config.bash"
 elif command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)" # 已同时包含 key-bindings.bash 和 completion.bash
+{{- if ne .chezmoi.os "darwin" }}
+    if [[ -n ${USER_TAG-} ]] && (( BASH_VERSINFO[0] >= 4 )) &&
+       [[ -r "$HOME/.config/fzf/tab-completion.bash" ]]; then
+        source "$HOME/.config/fzf/tab-completion.bash"
+    fi
+{{- end }}
 fi
 # Only Alt-L clears Bash; leave Ctrl-L to tmux/nvim pane navigation.
 bind '"\el": clear-screen'

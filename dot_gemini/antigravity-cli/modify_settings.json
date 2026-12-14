@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $local := (.chezmoi.stdin | default "{}" | fromJson) -}}
+{{- $shared := (`{
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "always-proceed",
+  "colorScheme": "tokyo night",
+  "editor": "vim",
+  "editorMode": "vim",
+  "model": "Gemini 4 Neon (High)",
+  "toolPermission": "always-proceed",
+  "vimInsertFirst": true
+}` | fromJson) -}}
+{{- if hasKey $local "trustedWorkspaces" -}}
+{{-   $_ := set $shared "trustedWorkspaces" (index $local "trustedWorkspaces") -}}
+{{- end -}}
+{{- $shared | toPrettyJson -}}

@@ -84,6 +84,10 @@ README.md
 .pi/agent/models.json
 # The vendored Glimpse build notice only applies to Linux (GTK/WebKit).
 .pi/agent/local/pi-language-tutor/node_modules/glimpseui/.glimpse-build-skipped
+# fzf-tab-completion is enabled only on ZTE Linux machines (macOS uses ble.sh).
+.config/fzf/tab-completion.bash
+.local/share/fzf-tab-completion
+.local/share/fzf-tab-completion/**
 {{ end }}
 
 # The standalone Mac owns its mise defaults and version report.

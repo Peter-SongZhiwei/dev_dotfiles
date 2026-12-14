@@ -1,16 +1,21 @@
 # Loaded by ~/.bashrc after mise selects fzf and before ble-attach.
 if command -v fzf >/dev/null 2>&1; then
-    ble-import integration/fzf-completion
-    ble-import integration/fzf-key-bindings
+    ble-import -d integration/fzf-completion
     # The ble.sh integration binds Ctrl-T even when FZF_CTRL_T_COMMAND is empty.
-    ble-bind -m emacs -f C-t transpose-chars
+    ble-import -d -C 'ble-bind -m emacs -f C-t transpose-chars' integration/fzf-key-bindings
 fi
 
 # Match Readline: no audible bell for editing errors or unbound keys (e.g. repeated Esc).
 bleopt edit_bell= decode_error_kseq_abell=
 
-# Keep the command line plain, including the inline completion preview.
-bleopt highlight_syntax= complete_auto_complete= complete_menu_complete_opts=insert-selection
+# Disable [ble: exit N], [ble: EOF], [ble: elapsed ...], and [ble: exit] markers
+# (Starship already indicates non-zero exit status and command duration).
+bleopt exec_errexit_mark= exec_elapsed_mark= exec_exit_mark= prompt_eol_mark=
+
+# Keep the command line plain and trim unused syntax/completion overhead.
+bleopt highlight_syntax= highlight_filename= highlight_variable=
+bleopt edit_magic_accept=
+bleopt complete_auto_complete= complete_ambiguous= complete_menu_complete_opts=insert-selection
 ble-face region_insert=none menu_filter_fixed=none menu_filter_input=none
 
 # Foreground colors copied from the current eza theme, in LS_COLORS format.

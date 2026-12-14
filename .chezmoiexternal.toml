@@ -5,3 +5,9 @@ url = "https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightl
 checksum.sha256 = "d80197ac0733872d1795134df8cd252d07f49813996312da0e40827e9abc451c"
 stripComponents = 1
 exclude = ["*/cache.d", "*/run"]
+
+# Install the pinned fzf-tab-completion Bash script for ZTE machines without vendoring it in Git.
+[".local/share/fzf-tab-completion/fzf-bash-completion.sh"]
+type = "file"
+url = "https://raw.githubusercontent.com/lincheney/fzf-tab-completion/7014e0a7cd68fe3530e2f58c45740d17e98f05b8/bash/fzf-bash-completion.sh"
+checksum.sha256 = "f3d3bf6a8ea343ca84a5fdfd55dac62f2d953df3cd6bb60faf525da307de6ef1"
