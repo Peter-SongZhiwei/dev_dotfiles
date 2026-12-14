@@ -80,9 +80,8 @@ README.md
 .npmrc
 # The MaaS provider in models.json points at an internal endpoint.
 .pi/agent/models.json
-# macOS uses the published tutor package, not the ZTE local fork.
-.pi/agent/local/pi-language-tutor
-.pi/agent/local/pi-language-tutor/**
+# The vendored Glimpse build notice only applies to Linux (GTK/WebKit).
+.pi/agent/local/pi-language-tutor/node_modules/glimpseui/.glimpse-build-skipped
 {{ end }}
 
 # The standalone Mac owns its mise defaults and version report.

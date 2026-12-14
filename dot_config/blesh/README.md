@@ -17,7 +17,11 @@ The first line previews the current choice in the terminal's normal text color. 
 | Enter | Accept the highlighted candidate without running the command. |
 | Ctrl+Q | Close the menu and restore the original input. |
 | Ctrl+X, then Ctrl+G | Alternate way to cancel and restore the input. |
-| Ctrl+G alone | Dismiss completion and open fzf file-content search. |
+| Ctrl+G alone | Dismiss completion and open file-content search if fzf is installed. |
+
+## Enable it on another machine
+
+After pulling the updated dotfiles repository, run `chezmoi apply` and open a new interactive Bash tab. Chezmoi installs a pinned, SHA-256-verified `ble.sh` release into `~/.local/share/blesh/` using `.chezmoiexternal.toml`. The first apply needs access to GitHub Releases. There is no separate install command; `~/.bashrc` loads `~/.config/blesh/config.bash` after mise selects the tool versions and before `ble-attach`.
 
 ## Who does what?
 
@@ -27,10 +31,10 @@ The first line previews the current choice in the terminal's normal text color. 
 
 ## How the colors are configured
 
-`~/.bashrc` sets `bleopt filename_ls_colors` to a fixed palette copied from the current eza theme (`~/.config/eza/theme.yml`). The rules use `LS_COLORS` syntax but are passed only to `ble.sh`; they do not set the global `LS_COLORS` variable.
+`~/.config/blesh/config.bash` sets `bleopt filename_ls_colors` to a fixed palette copied from the current eza theme (`~/.config/eza/theme.yml`). The rules use `LS_COLORS` syntax but are passed only to `ble.sh`; they do not set the global `LS_COLORS` variable.
 
 For example, `di=38;2;137;180;250` sets directories (`di`) to a 24-bit foreground color (`38;2`). The RGB values `137, 180, 250` are eza's directory blue, `#89b4fa`. The selection background is set separately with `menu_complete_selected`.
 
-Bash startup does not read eza's YAML or run chezmoi. Changing eza's theme does not automatically change the Tab menu. To adjust the menu palette, edit `filename_ls_colors` or `menu_complete_selected` in the chezmoi source `dot_bashrc.tmpl`, apply `~/.bashrc`, and open a new Bash tab.
+Bash startup does not read eza's YAML or run chezmoi. Changing eza's theme does not automatically change the Tab menu. To adjust the menu palette, edit `filename_ls_colors` or `menu_complete_selected` in the chezmoi source `dot_config/blesh/config.bash`, apply `~/.config/blesh/config.bash`, and open a new Bash tab.
 
 The installed editor lives under `~/.local/share/blesh/`. This README is managed by chezmoi under `dot_config/blesh/`. None of this changes Pi's own input or theme.
