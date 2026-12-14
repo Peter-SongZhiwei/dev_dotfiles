@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-14T17:26:52+0800
+Generated: 2026-12-14T20:06:04+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -20,7 +20,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `python3` | OK | Python 3.6.8 |
 | `pip3` | OK | pip 9.0.3 from /usr/lib/python3.6/site-packages (python 3.6) |
 | `bat` | OK | bat 0.26.1 (979ba22) |
-| `btm` | OK | bottom 0.14.9 |
+| `btm` | NOT_FOUND | - |
 | `btop` | OK | btop version: 1.4.7+f7b2e8a |
 | `code` | OK | 1.149.1 |
 | `delta` | NOT_FOUND | - |

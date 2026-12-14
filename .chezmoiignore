@@ -90,10 +90,14 @@ README.md
 .local/share/fzf-tab-completion/**
 {{ end }}
 
-# The standalone Mac owns its mise defaults and version report.
+# The standalone Mac owns its version report.
 {{ if or (ne .chezmoi.os "darwin") (env "USER_TAG") }}
-.config/mise/config.toml
 .config/chezmoi-sync/software-versions-mac.md
+{{ end }}
+
+# mise/config.toml.tmpl covers ZTE Linux and standalone Mac.
+{{ if and (ne .chezmoi.os "darwin") (not (env "USER_TAG")) }}
+.config/mise/config.toml
 {{ end }}
 
 # starship 主题/配置按机器自定义，不用 chezmoi 管理
