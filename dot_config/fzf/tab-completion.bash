@@ -37,7 +37,7 @@ unset _fzf_tab_script
 
 _fzf_bash_completion_loading_msg() { :; }
 export FZF_TMUX_HEIGHT='40%'
-export FZF_COMPLETION_OPTS='--height ~40% --layout=reverse --info=inline --bind=tab:down,btab:up,right:accept,ctrl-q:abort'
+export FZF_COMPLETION_OPTS='--height ~40% --layout=reverse --info=inline --cycle --bind=tab:down,btab:up,right:accept,ctrl-q:abort'
 export FZF_TAB_COMPLETION_PROMPT='❯ '
 
 # Override upstream selector so Enter sets _fzf_tab_exec=1 (direct execute)
