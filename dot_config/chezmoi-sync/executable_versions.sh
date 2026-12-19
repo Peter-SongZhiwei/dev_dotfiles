@@ -15,12 +15,12 @@ readonly -a ZTE_MACHINES=(
     '18host|ubuntu22-sv18|18host'
 )
 
-# Keep this inventory aligned with ~/.config, ~/.bash*, and ~/.pi/agent.
+# Keep this inventory aligned with ~/.config, ~/.bash*, ~/.pi/agent, and ~/.gemini.
 # btm is Bottom's executable; pip3 uses ~/.config/pip/pip.conf.
 readonly -a TOOLS=(
     chezmoi bash mise
     node npm bun python3 pip3
-    bat btm btop code delta eza fd fzf gitui gum htop navi neovide nvim
+    agy bat btm btop code delta eza fd fzf gitui gum htop navi neovide nvim
     opencode pi rg ruff starship tmux tuicr ty uv yazi zellij zoxide
 )
 
@@ -59,15 +59,57 @@ add_mise_directories_to_path() {
     command -v mise >/dev/null 2>&1 || return 0
 
     # Inventory the user's defaults, not the versions from the caller's project.
-    directories=$(mise -C "$HOME" env --paths) || return 0
+    directories=$(mise -C "$HOME" bin-paths 2>/dev/null) || return 0
     while IFS= read -r directory; do
         [[ -n "$directory" ]] && mise_path+="$directory:"
     done <<< "$directories"
-    export PATH="$mise_path$PATH"
+    [[ -n "$mise_path" ]] && export PATH="${mise_path}$PATH"
+}
+
+classify_install_source() {
+    local tool_path=$1
+    local mise_data_dir="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}"
+    local link_target=
+
+    case "$tool_path" in
+        "$mise_data_dir"/installs/*|"$mise_data_dir"/shims/*|*/mise/installs/*|*/mise/shims/*)
+            printf '%s\n' mise
+            return
+            ;;
+        /opt/homebrew/*|/usr/local/Cellar/*)
+            printf '%s\n' homebrew
+            return
+            ;;
+    esac
+
+    if [[ -L "$tool_path" ]]; then
+        link_target=$(readlink "$tool_path" 2>/dev/null || true)
+        case "$link_target" in
+            *Cellar/*|/opt/homebrew/*)
+                printf '%s\n' homebrew
+                return
+                ;;
+            "$mise_data_dir"/installs/*|*/mise/installs/*)
+                printf '%s\n' mise
+                return
+                ;;
+        esac
+    fi
+
+    case "$tool_path" in
+        /bin/*|/sbin/*|/usr/bin/*|/usr/sbin/*)
+            printf '%s\n' system
+            return
+            ;;
+        *)
+            printf '%s\n' manual
+            return
+            ;;
+    esac
 }
 
 query_version() {
-    local tool=$1 output version rc status
+    local tool=$1 tool_path source output version rc status
     local -a command
 
     # Avoid mapfile so this also works with macOS's default Bash 3.2.
@@ -75,10 +117,12 @@ query_version() {
         tmux) command=(tmux -V) ;;
         *)    command=("$tool" --version) ;;
     esac
-    if ! command -v "${command[0]}" >/dev/null 2>&1; then
-        printf '%s\t%s\n' NOT_FOUND '-'
+    tool_path=$(command -v "${command[0]}" 2>/dev/null || true)
+    if [[ -z "$tool_path" ]]; then
+        printf '%s\t%s\t%s\n' NOT_FOUND '-' '-'
         return
     fi
+    source=$(classify_install_source "$tool_path")
 
     if output=$("${command[@]}" </dev/null 2>&1); then
         rc=0
@@ -86,9 +130,10 @@ query_version() {
         rc=$?
     fi
 
-    # Remove terminal control characters. Some tools print descriptions or
-    # warnings before their actual version, so select a tool-specific line.
-    output=$(printf '%s\n' "$output" | sed $'s/\033\\[[0-9;]*m//g; s/\r//g')
+    # Remove terminal control characters and sandbox ld.so preload noise.
+    # Some tools print descriptions or warnings before their actual version,
+    # so select a tool-specific line.
+    output=$(printf '%s\n' "$output" | sed $'s/\033\\[[0-9;]*m//g; s/\r//g' | awk '!/^ERROR: ld\.so:/')
     case "$tool" in
         eza)
             version=$(printf '%s\n' "$output" | awk '/^v?[0-9]+\.[0-9]+/ { print; exit }')
@@ -139,7 +184,7 @@ query_version() {
     else
         status=OK
     fi
-    printf '%s\t%s\n' "$status" "${version:--}"
+    printf '%s\t%s\t%s\n' "$status" "$source" "${version:--}"
 }
 
 markdown_cell() {
@@ -148,21 +193,23 @@ markdown_cell() {
 }
 
 local_report() {
-    local machine=$1 tool result status version hostname
+    local machine=$1 tool result status source rest version hostname
     hostname=$(hostname)
 
     printf '## %s\n\n' "$machine"
     printf -- '- Hostname: `%s`\n' "$hostname"
     printf -- '- Kernel: `%s`\n\n' "$(uname -srm)"
-    printf '| Tool | Status | Version |\n'
-    printf '| --- | --- | --- |\n'
+    printf '| Tool | Status | Source | Version |\n'
+    printf '| --- | --- | --- | --- |\n'
 
     for tool in "${TOOLS[@]}"; do
         result=$(query_version "$tool")
         status=${result%%$'\t'*}
-        version=${result#*$'\t'}
-        printf '| `%s` | %s | %s |\n' \
-            "$tool" "$status" "$(markdown_cell "$version")"
+        rest=${result#*$'\t'}
+        source=${rest%%$'\t'*}
+        version=${rest#*$'\t'}
+        printf '| `%s` | %s | %s | %s |\n' \
+            "$tool" "$status" "$source" "$(markdown_cell "$version")"
     done
     printf '\n'
 }

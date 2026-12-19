@@ -29,6 +29,12 @@ opt.termguicolors = true
 
 -- mouse selection in all modes
 opt.mouse = "a"
+vim.opt.wrap = false
+
+vim.keymap.set({ "n", "x", "i" }, "<S-ScrollWheelUp>", "<ScrollWheelLeft>")
+vim.keymap.set({ "n", "x", "i" }, "<S-ScrollWheelDown>", "<ScrollWheelRight>")
+
+vim.opt.mousescroll = "ver:6,hor:12"
 
 -- terminal features
 local termfeatures = vim.g.termfeatures or {}
