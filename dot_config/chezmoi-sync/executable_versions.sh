@@ -124,7 +124,9 @@ query_version() {
     fi
     source=$(classify_install_source "$tool_path")
 
-    if output=$("${command[@]}" </dev/null 2>&1); then
+    # Suppress Node experimental warnings (e.g. UNDICI-EHPA when proxy
+    # environment variables are set) so they do not mask the version line.
+    if output=$(NODE_NO_WARNINGS=1 "${command[@]}" </dev/null 2>&1); then
         rc=0
     else
         rc=$?
