@@ -1,0 +1,76 @@
+/* Nested ordered list styles: 1. -> a. -> i. */
+
+/* ==========================================================
+   Reading View, Embeds & PDF Export
+   ========================================================== */
+
+/* Level 1: 1., 2., 3. */
+.markdown-rendered ol {
+  list-style-type: decimal;
+}
+
+/* Level 2: a., b., c. */
+.markdown-rendered ol ol {
+  list-style-type: lower-alpha;
+}
+
+/* Level 3: i., ii., iii. */
+.markdown-rendered ol ol ol {
+  list-style-type: lower-roman;
+}
+
+/* Level 4+: cycle back to 1., 2., 3. */
+.markdown-rendered ol ol ol ol {
+  list-style-type: decimal;
+}
+
+/* ==========================================================
+   Live Preview (Edit Mode)
+   ========================================================== */
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  counter-reset: ol-l2 0 ol-l3 0;
+}
+
+/* Reset nested counters on non-list lines and level-1 list lines */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-list-line),
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-1 {
+  counter-set: ol-l2 0 ol-l3 0;
+}
+
+/* Level 2 ordered list: increment a., b., c. and reset level 3 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2:has(.cm-formatting-list-ol) {
+  counter-increment: ol-l2;
+  counter-set: ol-l3 0;
+}
+
+/* Level 2 unordered list: reset nested ordered counters */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2:not(:has(.cm-formatting-list-ol)) {
+  counter-set: ol-l2 0 ol-l3 0;
+}
+
+/* Level 3 ordered list: increment i., ii., iii. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3:has(.cm-formatting-list-ol) {
+  counter-increment: ol-l3;
+}
+
+/* Level 3 unordered list: reset level 3 ordered counter */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3:not(:has(.cm-formatting-list-ol)) {
+  counter-set: ol-l3 0;
+}
+
+/* Replace displayed marker on inactive lines (active line keeps raw 1. for clean cursor editing) */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2:not(.cm-active) .cm-formatting-list-ol,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3:not(.cm-active) .cm-formatting-list-ol {
+  font-size: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-2:not(.cm-active) .cm-formatting-list-ol::before {
+  content: counter(ol-l2, lower-alpha) ". ";
+  font-size: var(--font-text-size);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-3:not(.cm-active) .cm-formatting-list-ol::before {
+  content: counter(ol-l3, lower-roman) ". ";
+  font-size: var(--font-text-size);
+}
