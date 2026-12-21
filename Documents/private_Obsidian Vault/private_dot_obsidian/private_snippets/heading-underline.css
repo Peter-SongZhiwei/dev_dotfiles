@@ -1,0 +1,14 @@
+/* Typora-style underline below H2 headings.
+   To extend to H1, add a second selector block for h1 / HyperMD-header-1. */
+
+/* Reading View, embeds, PDF export */
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.25em;
+}
+
+/* Live Preview (Edit Mode) */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.25em;
+}
