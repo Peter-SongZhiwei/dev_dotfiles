@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-21T21:11:21+0800
+Generated: 2026-12-25T18:44:54+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -83,7 +83,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `ruff` | OK | manual | ruff 0.17.1 |
 | `starship` | OK | manual | starship 1.27.0 |
 | `tmux` | OK | manual | tmux 3.8 |
-| `tuicr` | NOT_FOUND | - | - |
+| `tuicr` | OK | manual | tuicr 0.31.0 |
 | `ty` | OK | manual | ty 0.0.90 |
 | `uv` | OK | manual | uv 0.13.5 (x86_64-unknown-linux-musl) |
 | `yazi` | OK | manual | Yazi 26.9.1 (8dd895c 2026-09-01) |
