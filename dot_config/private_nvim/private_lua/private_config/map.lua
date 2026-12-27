@@ -67,7 +67,13 @@ map("n", "<leader>y", "viwy", { desc = "Yank inner word" })
 
 -- buffer: <leader>w save-all / <leader>q close / <leader>x save+close
 map("n", "<leader>w", "<cmd>wa<cr>", { desc = "Save all buffers" })
-map("n", "<leader>q", "<cmd>bd<cr>", { desc = "Close buffer" })
+map("n", "<leader>q", function()
+    if vim.bo.buflisted and #vim.fn.getbufinfo({ buflisted = 1 }) == 1 then
+        vim.cmd.quitall()
+    else
+        vim.cmd.bdelete()
+    end
+end, { desc = "Close buffer or quit on last buffer" })
 map("n", "<leader>x", "<cmd>w | bd<cr>", { desc = "Save & close buffer" })
 
 -- lsp extras: gr references / gD def-aside / [d ]d diagnostics
