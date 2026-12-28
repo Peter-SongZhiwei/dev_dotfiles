@@ -65,10 +65,24 @@ map("n", "P", 'viw"_dhp', { desc = "Replace word with register" })
 map("n", "<leader>v", "viw", { desc = "Select inner word" })
 map("n", "<leader>y", "viwy", { desc = "Yank inner word" })
 
--- buffer: <leader>w save-all / <leader>q close / <leader>x save+close
+-- buffer: <leader>w save-all / <leader>q close! / <leader>x save+close
+-- Closing the last listed buffer quits Neovim without confirmation prompts.
+local function is_last_listed_buffer()
+    return #vim.fn.getbufinfo({ buflisted = 1 }) <= 1
+end
+
+local function close_buffer_without_saving()
+    vim.cmd(is_last_listed_buffer() and "qa!" or "bd!")
+end
+
+local function save_and_close_buffer()
+    if vim.bo.modified then vim.cmd("w") end
+    vim.cmd(is_last_listed_buffer() and "qa!" or "bd")
+end
+
 map("n", "<leader>w", "<cmd>wa<cr>", { desc = "Save all buffers" })
-map("n", "<leader>q", "<cmd>bd<cr>", { desc = "Close buffer" })
-map("n", "<leader>x", "<cmd>w | bd<cr>", { desc = "Save & close buffer" })
+map("n", "<leader>q", close_buffer_without_saving, { desc = "Close buffer (no save), quit if last" })
+map("n", "<leader>x", save_and_close_buffer, { desc = "Save & close buffer, quit if last" })
 
 -- lsp extras: gr references / gD def-aside / [d ]d diagnostics
 map("n", "gr", vim.lsp.buf.references, { desc = "Lsp references", silent = true })

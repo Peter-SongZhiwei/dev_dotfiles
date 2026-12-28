@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-25T18:44:54+0800
+Generated: 2026-12-28T15:55:13+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -35,7 +35,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | OK | manual | neovide 0.16.2 |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | mise | opencode v2.5.1 |
-| `pi` | OK | manual | 1.10.0 |
+| `pi` | OK | manual | 1.11.0 |
 | `rg` | OK | mise | ripgrep 16.0.0 (rev 669cb4c755) |
 | `ruff` | OK | mise | ruff 0.17.7 |
 | `starship` | OK | mise | starship 1.28.0 |
@@ -78,7 +78,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.6 |
 | `opencode` | OK | manual | opencode v2.5.1 |
-| `pi` | OK | manual | 1.10.0 |
+| `pi` | OK | manual | 1.11.0 |
 | `rg` | OK | manual | ripgrep 15.2.0 (rev e89fff89ac) |
 | `ruff` | OK | manual | ruff 0.17.1 |
 | `starship` | OK | manual | starship 1.27.0 |
@@ -121,7 +121,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | manual | opencode v2.1.4 |
-| `pi` | OK | manual | 1.10.0 |
+| `pi` | OK | manual | 1.11.0 |
 | `rg` | OK | manual | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | OK | manual | ruff 0.16.10 |
 | `starship` | OK | manual | starship 1.24.2 |
@@ -164,7 +164,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | manual | opencode v2.1.4 |
-| `pi` | OK | manual | 1.10.0 |
+| `pi` | OK | manual | 1.11.0 |
 | `rg` | OK | manual | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | NOT_FOUND | - | - |
 | `starship` | OK | manual | starship 1.24.2 |
