@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-28T15:55:13+0800
+Generated: 2026-12-28T16:02:40+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -35,7 +35,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | OK | manual | neovide 0.16.2 |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | mise | opencode v2.5.1 |
-| `pi` | OK | manual | 1.11.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | mise | ripgrep 16.0.0 (rev 669cb4c755) |
 | `ruff` | OK | mise | ruff 0.17.7 |
 | `starship` | OK | mise | starship 1.28.0 |
@@ -78,7 +78,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.6 |
 | `opencode` | OK | manual | opencode v2.5.1 |
-| `pi` | OK | manual | 1.11.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | manual | ripgrep 15.2.0 (rev e89fff89ac) |
 | `ruff` | OK | manual | ruff 0.17.1 |
 | `starship` | OK | manual | starship 1.27.0 |
@@ -121,7 +121,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | manual | opencode v2.1.4 |
-| `pi` | OK | manual | 1.11.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | manual | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | OK | manual | ruff 0.16.10 |
 | `starship` | OK | manual | starship 1.24.2 |
@@ -164,7 +164,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.5 |
 | `opencode` | OK | manual | opencode v2.1.4 |
-| `pi` | OK | manual | 1.11.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | manual | ripgrep 15.1.0 (rev af60c2de9d) |
 | `ruff` | NOT_FOUND | - | - |
 | `starship` | OK | manual | starship 1.24.2 |
@@ -175,3 +175,46 @@ Scope: all ZTE machines; no standalone Mac access.
 | `yazi` | OK | manual | Yazi 25.5.31 (b65a880 2025-05-30) |
 | `zellij` | OK | manual | zellij 0.43.1 |
 | `zoxide` | OK | manual | zoxide 0.9.8 |
+
+## 113host
+
+- Hostname: `A25425730`
+- Kernel: `Linux 6.8.0-138-generic x86_64`
+
+| Tool | Status | Source | Version |
+| --- | --- | --- | --- |
+| `chezmoi` | OK | manual | chezmoi version v2.73.0, commit 24b71e4cf9d98cce0801cfc68e7553355efeaff7, built at 2026-09-28T19:47:35Z, built by goreleaser |
+| `bash` | OK | system | GNU bash，版本 5.1.16(1)-release (x86_64-pc-linux-gnu) |
+| `mise` | OK | manual | 2026.9.16 linux-x64 (2026-09-28) |
+| `node` | OK | mise | v22.24.0 |
+| `npm` | OK | mise | 10.9.9 |
+| `bun` | OK | mise | 1.4.5 |
+| `python3` | OK | system | Python 3.10.12 |
+| `pip3` | OK | system | pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10) |
+| `agy` | OK | mise | 1.5.30 |
+| `bat` | OK | mise | bat 0.27.0 (a1a7917) |
+| `btm` | NOT_FOUND | - | - |
+| `btop` | OK | mise | btop version: 1.4.8+87bb161 |
+| `code` | OK | system | 1.90.2 |
+| `delta` | NOT_FOUND | - | - |
+| `eza` | OK | mise | v0.23.5 [+git] |
+| `fd` | OK | mise | fd 10.5.2 |
+| `fzf` | OK | mise | 0.75.0 (c7bf2b8e) |
+| `gitui` | OK | mise | gitui 0.28.1 |
+| `gum` | OK | mise | gum version v2.0.2 (879f048) |
+| `htop` | OK | system | htop 3.0.5 |
+| `navi` | OK | mise | navi 2.24.0 |
+| `neovide` | NOT_FOUND | - | - |
+| `nvim` | OK | manual | NVIM v0.12.6 |
+| `opencode` | OK | mise | opencode v2.5.1 |
+| `pi` | OK | manual | 1.11.0 |
+| `rg` | OK | mise | ripgrep 16.0.0 (rev 669cb4c755) |
+| `ruff` | OK | mise | ruff 0.17.7 |
+| `starship` | OK | mise | starship 1.28.0 |
+| `tmux` | OK | mise | tmux 3.8a |
+| `tuicr` | NOT_FOUND | - | - |
+| `ty` | OK | mise | ty 1.4.0 |
+| `uv` | OK | mise | uv 0.13.15 (x86_64-unknown-linux-gnu) |
+| `yazi` | OK | mise | Yazi 26.9.1 (8dd895c 2026-09-01) |
+| `zellij` | NOT_FOUND | - | - |
+| `zoxide` | OK | mise | zoxide 0.11.0 |

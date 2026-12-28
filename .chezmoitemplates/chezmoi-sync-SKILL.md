@@ -13,11 +13,11 @@ Classify the local machine before any chezmoi, Git, or Pi action:
 
 | Scope | Condition | Machines | Sync path | Version report |
 | --- | --- | --- | --- | --- |
-| **ZTE** | `USER_TAG` non-empty | `NewStarOS` (normalize `NewStartOS`), `187vm`, `187host`, `18host` (`18vm` retired 2026-11-27, out of scope) | GitHub + SSH across all 4 ZTE machines | `~/.config/chezmoi-sync/software-versions-zte.md` |
+| **ZTE** | `USER_TAG` non-empty | `NewStarOS` (normalize `NewStartOS`), `187vm`, `187host`, `18host`, `113host` (`18vm` retired 2026-11-27, out of scope) | GitHub + SSH across all 5 ZTE machines | `~/.config/chezmoi-sync/software-versions-zte.md` |
 | **Standalone Mac** | macOS & `USER_TAG` empty/unset | Local Mac only | GitHub + local only | `~/.config/chezmoi-sync/software-versions-mac.md` |
 
 - **Strict isolation:** Never SSH between ZTE and Mac (even for version checks or unreachable placeholders), and never add the Mac to `ZTE_MACHINES`. Changes cross groups asynchronously via GitHub.
-- **ZTE mandatory full sync:** From any ZTE machine, every sync request **or `git push` to GitHub** must immediately complete the full workflow (steps 0 → 1 → 2 → 3) on all four ZTE machines. Never stop after `git push`.
+- **ZTE mandatory full sync:** From any ZTE machine, every sync request **or `git push` to GitHub** must immediately complete the full workflow (steps 0 → 1 → 2 → 3) on all five ZTE machines. Never stop after `git push`.
 - **Mac sync:** Runs only steps 0 → 1 → 2 locally; never runs step 3.
 
 ## Management scope & safety rules
@@ -62,7 +62,7 @@ Review the generated scope report and any query failures. Use `chezmoi add` on f
 
 ## 3. Update remote ZTE machines over SSH (ZTE scope only)
 
-Repeat for each of the other three ZTE hosts (`NewStarOS`, `187vm`, `187host`, `18host`):
+Repeat for each of the other four ZTE hosts (`NewStarOS`, `187vm`, `187host`, `18host`, `113host`, excluding the current machine):
 
 1. **Passwordless SSH check:**
    ```bash
@@ -91,4 +91,4 @@ Repeat for each of the other three ZTE hosts (`NewStarOS`, `187vm`, `187host`, `
      ssh <host> 'cd ~/.local/share/chezmoi && git rev-parse HEAD origin/main && chezmoi status --include=files'
      ```
 
-Finish only when all four ZTE machines share the same `origin/main` revision, have clean `chezmoi status --include=files`, and completed `pi update --all`.
+Finish only when all five ZTE machines share the same `origin/main` revision, have clean `chezmoi status --include=files`, and completed `pi update --all`.

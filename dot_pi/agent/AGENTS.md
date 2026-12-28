@@ -12,4 +12,4 @@
 
 # Chezmoi sync
 
-- 任何涉及 `~/.local/share/chezmoi` 或 dotfiles 的同步、提交、推送或应用操作，必须先读取并遵循 `chezmoi-sync` skill（在 `USER_TAG` 非空的 ZTE 机器上，每次 `git push` 后都要立即完成全部四台 ZTE 机器的全量同步）。
+- 任何涉及 `~/.local/share/chezmoi` 或 dotfiles 的同步、提交、推送或应用操作，必须先读取并遵循 `chezmoi-sync` skill（在 `USER_TAG` 非空的 ZTE 机器上，每次 `git push` 后都要立即完成全部五台 ZTE 机器的全量同步）。
