@@ -29,6 +29,8 @@ zoxide = "0.11.0"
 # Musl builds for glibc 2.28 compatibility
 "github:sharkdp/bat" = { version = "0.27.0", asset_pattern = "*x86_64-unknown-linux-musl.tar.gz" }
 "github:sxyazi/yazi" = { version = "26.9.1", asset_pattern = "*x86_64-unknown-linux-musl.zip" }
+gdu = "6.0.0"
+"github:agavra/tuicr" = { version = "latest", asset_pattern = "*x86_64-unknown-linux-musl.tar.gz" }
 {{- else if eq .chezmoi.os "darwin" -}}
 # Standalone Mac defaults. A project's mise.toml can override these versions.
 [tools]
