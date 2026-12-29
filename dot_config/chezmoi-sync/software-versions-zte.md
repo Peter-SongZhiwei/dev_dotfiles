@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-28T16:02:40+0800
+Generated: 2026-12-29T11:25:18+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
@@ -179,7 +179,7 @@ Scope: all ZTE machines; no standalone Mac access.
 ## 113host
 
 - Hostname: `A25425730`
-- Kernel: `Linux 6.8.0-138-generic x86_64`
+- Kernel: `Linux 6.8.0-163-generic x86_64`
 
 | Tool | Status | Source | Version |
 | --- | --- | --- | --- |
@@ -207,7 +207,7 @@ Scope: all ZTE machines; no standalone Mac access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | manual | NVIM v0.12.6 |
 | `opencode` | OK | mise | opencode v2.5.1 |
-| `pi` | OK | manual | 1.11.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | mise | ripgrep 16.0.0 (rev 669cb4c755) |
 | `ruff` | OK | mise | ruff 0.17.7 |
 | `starship` | OK | mise | starship 1.28.0 |
