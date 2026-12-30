@@ -10,10 +10,10 @@ readonly REPORT_DIRECTORY="$HOME/.config/chezmoi-sync"
 # Format: report label|hostname|SSH alias.
 readonly -a ZTE_MACHINES=(
     'NewStarOS|LIN-23E4CE90673|NewStarOS'
-    '187vm|187vm|187vm'
-    '187host|baseband-ironic-64c512g-ubuntu-022|187host'
+    '187vm|ubuntu22-sv187vm|187vm'
+    '187host|ubuntu18-sv187|187host'
     '18host|ubuntu22-sv18|18host'
-    '113host|A25425730|113host'
+    '113host|ubuntu22-sv113|113host'
 )
 
 # Keep this inventory aligned with ~/.config, ~/.bash*, ~/.pi/agent, and ~/.gemini.
