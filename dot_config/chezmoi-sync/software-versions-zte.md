@@ -1,6 +1,6 @@
 # Chezmoi-managed software versions (zte)
 
-Generated: 2026-12-30T11:13:31+0800
+Generated: 2026-12-30T19:30:33+0800
 
 Scope: all ZTE machines; no standalone Mac access.
 
