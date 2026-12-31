@@ -19,27 +19,28 @@ return {
         },
     },
     keys = {
-        { 'ff', function() require('fff').find_files() end, desc = 'FFFind files' },
-        { 'fg', function() require('fff').live_grep() end, desc = 'LiFFFe grep' },
+        { '<leader>ff', function() require('fff').find_files() end, desc = 'FFF find files' },
+        { '<leader>fg', function() require('fff').live_grep() end, desc = 'FFF live grep (cwd)' },
         {
-            'fz',
+            '<leader>fz',
             function() require('fff').live_grep({ grep = { modes = { 'fuzzy', 'plain' } } }) end,
-            desc = 'Live fffuzy grep',
+            desc = 'FFF live fuzzy grep',
         },
         {
-            'fd',
+            '<leader>fd',
             function() require('fff').live_grep({ grep = { modes = { 'definition_only', 'plain' } } }) end,
-            desc = 'Live definition grep',
+            desc = 'FFF live definition grep',
         },
         {
-            'fr',
+            '<leader>fr',
             function() require('fff').live_grep({ grep = { modes = { 'regex', 'plain' } } }) end,
-            desc = 'Live regex grep',
+            desc = 'FFF live regex grep',
         },
-        { 'fw', -- 查找cursor所在的位置
+        {
+            '<leader>fw', -- 当前单词或 Visual 选区
             function() require('fff').live_grep_under_cursor() end,
             mode = { 'n', 'x' },
-            desc = 'Search current word / selection',
+            desc = 'FFF search word / visual selection (cwd)',
         },
     },
 }
