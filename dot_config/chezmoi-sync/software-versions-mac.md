@@ -1,13 +1,13 @@
 # Chezmoi-managed software versions (mac)
 
-Generated: 2026-12-27T16:54:01+0800
+Generated: 2027-01-02T23:57:58+0800
 
 Scope: this standalone machine only; no ZTE machine access.
 
 ## MacBook
 
 - Hostname: `SongdeMacBook-Pro.local`
-- Kernel: `Darwin 27.3.0 arm64`
+- Kernel: `Darwin 27.4.0 arm64`
 
 | Tool | Status | Source | Version |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Scope: this standalone machine only; no ZTE machine access.
 | `neovide` | NOT_FOUND | - | - |
 | `nvim` | OK | mise | NVIM v0.12.6 |
 | `opencode` | OK | mise | opencode v2.2.7 |
-| `pi` | OK | manual | 1.10.0 |
+| `pi` | OK | manual | 1.12.0 |
 | `rg` | OK | mise | ripgrep 15.2.0 (rev e89fff89ac) |
 | `ruff` | OK | mise | ruff 0.17.4 |
 | `starship` | OK | mise | starship 1.27.0 |
